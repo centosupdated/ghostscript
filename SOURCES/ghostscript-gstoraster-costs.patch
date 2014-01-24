@@ -8,4 +8,4 @@ diff -up ghostscript-9.07/cups/gstoraster.convs.gstoraster-costs ghostscript-9.0
 -application/vnd.cups-pdf	application/vnd.cups-raster	66	gstoraster
 -application/vnd.cups-postscript	application/vnd.cups-raster	100	gstoraster
 +application/vnd.cups-pdf	application/vnd.cups-raster	99	gstoraster
-+application/vnd.cups-postscript	application/vnd.cups-raster	200	gstoraster
++application/vnd.cups-postscript	application/vnd.cups-raster	175	gstoraster

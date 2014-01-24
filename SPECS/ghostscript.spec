@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 13%{?dist}
+Release: 16%{?dist}
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -366,6 +366,15 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 9.07-16
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 9.07-15
+- Mass rebuild 2013-12-27
+
+* Fri Dec 13 2013 Tim Waugh <twaugh@redhat.com> 9.07-14
+- Filter costs for gstoraster tweaked again (bug #1032117).
+
 * Wed Sep 25 2013 Tim Waugh <twaugh@redhat.com> 9.07-13
 - Regenerate tarball (bug #1012902).
 
