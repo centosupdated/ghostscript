@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 16%{?dist}
+Release: 18%{?dist}
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -37,6 +37,8 @@ Patch13: ghostscript-wrf-snprintf.patch
 Patch14: ghostscript-cups-colord.patch
 Patch15: ghostscript-zfapi-crash.patch
 Patch16: ghostscript-gstoraster-costs.patch
+Patch17: ghostscript-trio-g.patch
+Patch18: ghostscript-crash.patch
 
 Requires: urw-fonts >= 1.1, ghostscript-fonts
 Requires: poppler-data
@@ -166,6 +168,12 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # Tweak filter costs for gstoraster (part of bug #998977).
 %patch16 -p1 -b .gstoraster-costs
+
+# Fix insufficient integer digits in trio's rendering of "%g" (bug #1096158).
+%patch17 -p1 -b .trio-g
+
+# Prevent memory handling crash (bug #1105519).
+%patch18 -p1 -b .crash
 
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
@@ -366,6 +374,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Wed Sep 24 2014 Tim Waugh <twaugh@redhat.com> 9.07-18
+- Applied patch from upstream to fix memory handling issue that could
+  lead to crashes (bug #1105519).
+
+* Fri Sep  5 2014 Tim Waugh <twaugh@redhat.com> 9.07-17
+- Fix insufficient integer digits in trio's rendering of "%g" (bug #1096158).
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 9.07-16
 - Mass rebuild 2014-01-24
 
