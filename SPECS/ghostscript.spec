@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 18%{?dist}
+Release: 20%{?dist}
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -39,6 +39,10 @@ Patch15: ghostscript-zfapi-crash.patch
 Patch16: ghostscript-gstoraster-costs.patch
 Patch17: ghostscript-trio-g.patch
 Patch18: ghostscript-crash.patch
+Patch19: ghostscript-import-lcms2-2.6-changes.patch
+Patch20: ghostscript-hanging-in-convert.patch
+Patch21: ghostscript-check-icc-profile-errors.patch
+Patch22: ghostscript-cups-icc-profile.patch
 
 Requires: urw-fonts >= 1.1, ghostscript-fonts
 Requires: poppler-data
@@ -174,6 +178,18 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # Prevent memory handling crash (bug #1105519).
 %patch18 -p1 -b .crash
+
+# Prevent crashing when opening a .ps file followed by another (bug #959351)
+%patch19 -p1 -b .import-lcms2-2.6-changes
+
+# Fix ghostscript hanging indefinitely when converting PDF -> PNG (bug #1302121)
+%patch20 -p1
+
+# Do not SIGSEGV after icc_profile error, report error instead (bug #1243784)
+%patch21 -p1
+
+# Fix the color printing on HP InkJet printers (bug #1225858)
+%patch22 -p1
 
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
@@ -374,6 +390,15 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Wed Jul 13 2016 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20
+- Fixed some complains of CovScan in ghostscript-hanging-in-convert.patch
+
+* Thu Jun  2 2016 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-19
+- Import LCMS2 2.6 rebase changes into ghostscript (bug #959351)
+- Fix hanging of ghostscript when converting PDF -> PNG (bug #1302121)
+- Do not SIGSEGV after icc_profile error, report error instead (bug #1243784)
+- Fix the color printing on HP InkJet printers (bug #1225858)
+
 * Wed Sep 24 2014 Tim Waugh <twaugh@redhat.com> 9.07-18
 - Applied patch from upstream to fix memory handling issue that could
   lead to crashes (bug #1105519).
