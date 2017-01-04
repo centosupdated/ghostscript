@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 20%{?dist}
+Release: 20%{?dist}.1
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -43,6 +43,14 @@ Patch19: ghostscript-import-lcms2-2.6-changes.patch
 Patch20: ghostscript-hanging-in-convert.patch
 Patch21: ghostscript-check-icc-profile-errors.patch
 Patch22: ghostscript-cups-icc-profile.patch
+
+# Security patches:
+# -----------------
+Patch23: ghostscript-cve-2013-5653.patch
+Patch24: ghostscript-cve-2016-7977.patch
+Patch25: ghostscript-cve-2016-7978.patch
+Patch26: ghostscript-cve-2016-7979.patch
+Patch27: ghostscript-cve-2016-8602.patch
 
 Requires: urw-fonts >= 1.1, ghostscript-fonts
 Requires: poppler-data
@@ -190,6 +198,21 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # Fix the color printing on HP InkJet printers (bug #1225858)
 %patch22 -p1
+
+# getenv and filenameforall: do not ignore -dSAFER (bug #1380327)
+%patch23 -p1
+
+# .libfile: honor -dSAFER (bug #1380415)
+%patch24 -p1
+
+# Avoid reference leak in .setdevice (bug #1382300)
+%patch25 -p1
+
+# DSC parser - validate parameters (bug #1382305)
+%patch26 -p1
+
+# check for sufficient params in .sethalftone5 (bug #1383940)
+%patch27 -p1
 
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
@@ -390,6 +413,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Thu Nov  3 2016 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20_1
+- Added security fixes for:
+  - CVE-2013-5653 (bug #1380327)
+  - CVE-2016-7977 (bug #1380415)
+  - CVE-2016-7978 (bug #1382300)
+  - CVE-2016-7979 (bug #1382305)
+  - CVE-2016-8602 (bug #1383940)
+
 * Wed Jul 13 2016 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20
 - Fixed some complains of CovScan in ghostscript-hanging-in-convert.patch
 
