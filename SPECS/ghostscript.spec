@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 20%{?dist}.1
+Release: 20%{?dist}.3
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -43,6 +43,7 @@ Patch19: ghostscript-import-lcms2-2.6-changes.patch
 Patch20: ghostscript-hanging-in-convert.patch
 Patch21: ghostscript-check-icc-profile-errors.patch
 Patch22: ghostscript-cups-icc-profile.patch
+Patch28: ghostscript-handle-glyphdirectory-array.patch
 
 # Security patches:
 # -----------------
@@ -213,6 +214,9 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # check for sufficient params in .sethalftone5 (bug #1383940)
 %patch27 -p1
+
+# Fix of SIGSEGV when processing GlyphDirectory (bug #1390847)
+%patch28 -p1
 
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
@@ -413,7 +417,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
-* Thu Nov  3 2016 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20_1
+* Fri Jan 20 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.3
+- bogus date in previous changelog entry fixed
+
+* Mon Jan 16 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.2
+- Fix of SIGSEGV in cid_font_data_param when using ps2pdf (bug #1412606)
+
+* Thu Nov  3 2016 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.1
 - Added security fixes for:
   - CVE-2013-5653 (bug #1380327)
   - CVE-2016-7977 (bug #1380415)
