@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 20%{?dist}.3
+Release: 20%{?dist}.5
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -52,6 +52,7 @@ Patch24: ghostscript-cve-2016-7977.patch
 Patch25: ghostscript-cve-2016-7978.patch
 Patch26: ghostscript-cve-2016-7979.patch
 Patch27: ghostscript-cve-2016-8602.patch
+Patch32: ghostscript-cve-2017-8291.patch
 
 Requires: urw-fonts >= 1.1, ghostscript-fonts
 Requires: poppler-data
@@ -217,6 +218,9 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # Fix of SIGSEGV when processing GlyphDirectory (bug #1390847)
 %patch28 -p1
+
+# Fix for corruption of operand stack (bug #1446063):
+%patch32 -p1
 
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
@@ -417,6 +421,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Thu May 11 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.5
+- Security fix for CVE-2017-8291 updated to address SIGSEGV
+
+* Wed May 03 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.4
+- Added security fix for CVE-2017-8291 (bug #1446063)
+
 * Fri Jan 20 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.3
 - bogus date in previous changelog entry fixed
 
