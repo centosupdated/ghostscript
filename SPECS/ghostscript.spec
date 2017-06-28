@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 20%{?dist}.5
+Release: 20%{?dist}.7
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -44,6 +44,8 @@ Patch20: ghostscript-hanging-in-convert.patch
 Patch21: ghostscript-check-icc-profile-errors.patch
 Patch22: ghostscript-cups-icc-profile.patch
 Patch28: ghostscript-handle-glyphdirectory-array.patch
+Patch29: ghostscript-fix-locksafe.patch
+Patch30: ghostscript-fix-infinite-for-loop.patch
 
 # Security patches:
 # -----------------
@@ -218,6 +220,12 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # Fix of SIGSEGV when processing GlyphDirectory (bug #1390847)
 %patch28 -p1
+
+# Fix .locksafe [fixes regression from previous CVE fixes](bug #1411725)
+%patch29 -p1
+
+# Fix infinite 'for' loop in gdevp14.c file (bug #1424752)
+%patch30 -p1
 
 # Fix for corruption of operand stack (bug #1446063):
 %patch32 -p1
@@ -421,6 +429,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Wed May 24 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.7
+- Fix infinite 'for' loop in gdevp14.c file (bug #1455084)
+
+* Tue May 23 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.6
+- Fix for regression caused by previous CVE fixes (bug #1411725)
+
 * Thu May 11 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.5
 - Security fix for CVE-2017-8291 updated to address SIGSEGV
 
