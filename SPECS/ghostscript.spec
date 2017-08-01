@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 20%{?dist}.7
+Release: 28%{?dist}
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -54,7 +54,14 @@ Patch24: ghostscript-cve-2016-7977.patch
 Patch25: ghostscript-cve-2016-7978.patch
 Patch26: ghostscript-cve-2016-7979.patch
 Patch27: ghostscript-cve-2016-8602.patch
+Patch31: ghostscript-cve-2017-7207.patch
 Patch32: ghostscript-cve-2017-8291.patch
+
+# Upstream is not versioning the SONAME correctly, thus the rpmbuild is unable
+# to recognize we need a newer version of lcms2. This 'hackish' workaround
+# will make ghostscript to require at least the version we are built with. (bug #1436273)
+%global lcms2_version %(pkg-config --modversion lcms2 2>/dev/null || echo 0)
+Requires: lcms2 >= %{lcms2_version}
 
 Requires: urw-fonts >= 1.1, ghostscript-fonts
 Requires: poppler-data
@@ -70,7 +77,7 @@ BuildRequires: libtool
 BuildRequires: jasper-devel
 BuildRequires: dbus-devel
 BuildRequires: poppler-data
-BuildRequires: lcms2-devel >= 2.4-5
+BuildRequires: lcms2-devel
 BuildRequires: openjpeg-devel
 %{?_with_freetype:BuildRequires: freetype-devel}
 BuildRoot: %{_tmppath}/%{name}-%{gs_ver}-root
@@ -226,6 +233,9 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # Fix infinite 'for' loop in gdevp14.c file (bug #1424752)
 %patch30 -p1
+
+# Check for null-pointer dereference in mem_get_bits_rectangle() (bug #1435546):
+%patch31 -p1
 
 # Fix for corruption of operand stack (bug #1446063):
 %patch32 -p1
@@ -429,25 +439,29 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
-* Wed May 24 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.7
-- Fix infinite 'for' loop in gdevp14.c file (bug #1455084)
-
-* Tue May 23 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.6
-- Fix for regression caused by previous CVE fixes (bug #1411725)
-
-* Thu May 11 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.5
+* Thu May 11 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-28
 - Security fix for CVE-2017-8291 updated to address SIGSEGV
 
-* Wed May 03 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.4
+* Wed May 03 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-27
 - Added security fix for CVE-2017-8291 (bug #1446063)
 
-* Fri Jan 20 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.3
-- bogus date in previous changelog entry fixed
+* Tue Apr 11 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-26
+- Updated requirements for lcms2 to avoid possible issues in the future
 
-* Mon Jan 16 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.2
-- Fix of SIGSEGV in cid_font_data_param when using ps2pdf (bug #1412606)
+* Thu Apr 06 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-25
+- Added security fix for CVE-2017-7207 (bug #1434353)
+- Added explicit requirement for lcms2 version we are build with (bug #1436273)
 
-* Thu Nov  3 2016 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-20.el7_3.1
+* Tue Mar 21 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-24
+- Fix infinite 'for' loop in gdevp14.c file (bug #1424752)
+
+* Wed Feb 15 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-23
+- Fix for regression caused by previous CVE fixes (bug #1411725)
+
+* Tue Jan 10 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-22
+- Fix of SIGSEGV in cid_font_data_param when using ps2pdf (bug #1390847)
+
+* Thu Nov  3 2016 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-21
 - Added security fixes for:
   - CVE-2013-5653 (bug #1380327)
   - CVE-2016-7977 (bug #1380415)
