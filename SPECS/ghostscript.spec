@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 28%{?dist}
+Release: 28%{?dist}.2
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -46,6 +46,8 @@ Patch22: ghostscript-cups-icc-profile.patch
 Patch28: ghostscript-handle-glyphdirectory-array.patch
 Patch29: ghostscript-fix-locksafe.patch
 Patch30: ghostscript-fix-infinite-for-loop.patch
+Patch33: ghostscript-cope-with-negative-run-length.patch
+Patch34: ghostscript-raise-VMThreshold-limit.patch
 
 # Security patches:
 # -----------------
@@ -239,6 +241,12 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # Fix for corruption of operand stack (bug #1446063):
 %patch32 -p1
+
+# Cope with negative run length in CCITT Fax decode (bug #1473337):
+%patch33 -p1
+
+# Raise the default VMThreshold from 1Mb to 8Mb (bug #1479852):
+%patch34 -p1
 
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
@@ -439,6 +447,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Tue Aug 22 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-28.el7_4.2
+- Raise the default VMThreshold from 1Mb to 8Mb (bug #1479852)
+
+* Tue Jul 25 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-28.el7_4.1
+- Fix rare Segmentation fault when converting PDF to PNG (bug #1473337)
+
 * Thu May 11 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-28
 - Security fix for CVE-2017-8291 updated to address SIGSEGV
 
