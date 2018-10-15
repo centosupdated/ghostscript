@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 28%{?dist}.2
+Release: 29%{?dist}.2
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -58,6 +58,10 @@ Patch26: ghostscript-cve-2016-7979.patch
 Patch27: ghostscript-cve-2016-8602.patch
 Patch31: ghostscript-cve-2017-7207.patch
 Patch32: ghostscript-cve-2017-8291.patch
+Patch37: ghostscript-cve-2018-10194.patch
+Patch38: ghostscript-cve-2018-16509.patch
+Patch39: ghostscript-cve-2018-15910.patch
+Patch40: ghostscript-cve-2018-16542.patch
 
 # Upstream is not versioning the SONAME correctly, thus the rpmbuild is unable
 # to recognize we need a newer version of lcms2. This 'hackish' workaround
@@ -247,6 +251,18 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 
 # Raise the default VMThreshold from 1Mb to 8Mb (bug #1479852):
 %patch34 -p1
+
+# CVE-2018-10194 (bug #1629842):
+%patch37 -p1
+
+# CVE-2018-16509 (bug #1621158):
+%patch38 -p1
+
+# CVE-2018-15910 (bug #1621160):
+%patch39 -p1
+
+# CVE-2018-16542 (bug #1621382):
+%patch40 -p1
 
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
@@ -447,11 +463,18 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
-* Tue Aug 22 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-28.el7_4.2
-- Raise the default VMThreshold from 1Mb to 8Mb (bug #1479852)
+* Mon Sep 17 2018 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-29.el7_5.2
+- Fix MediaPosition, ManualFeed and MediaType with pxl devices (bug #1629842)
 
-* Tue Jul 25 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-28.el7_4.1
+* Mon Sep 10 2018 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-29.el7_5.1
+- Added security fixes for:
+  - CVE-2018-16509 (bug #1621156)
+  - CVE-2018-15910 (bug #1621157)
+  - CVE-2018-16542 (bug #1621380)
+
+* Tue Jul 25 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-29
 - Fix rare Segmentation fault when converting PDF to PNG (bug #1473337)
+- Raise the default VMThreshold from 1Mb to 8Mb (bug #1479852)
 
 * Thu May 11 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-28
 - Security fix for CVE-2017-8291 updated to address SIGSEGV
