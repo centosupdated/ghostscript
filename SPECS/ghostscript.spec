@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 29%{?dist}.2
+Release: 31%{?dist}
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -48,6 +48,8 @@ Patch29: ghostscript-fix-locksafe.patch
 Patch30: ghostscript-fix-infinite-for-loop.patch
 Patch33: ghostscript-cope-with-negative-run-length.patch
 Patch34: ghostscript-raise-VMThreshold-limit.patch
+Patch35: ghostscript-fix-pxl-devices-printing.patch
+Patch36: ghostscript-more-than-11-elements-in-array.patch
 
 # Security patches:
 # -----------------
@@ -252,7 +254,13 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 # Raise the default VMThreshold from 1Mb to 8Mb (bug #1479852):
 %patch34 -p1
 
-# CVE-2018-10194 (bug #1629842):
+# Fix MediaPosition, ManualFeed and MediaType with pxl devices (bug #1551782):
+%patch35 -p1
+
+# Allow more than 11 elements in array for setdash (bug #1432209):
+%patch36 -p1
+
+# CVE-2018-10194 (bug #1569819):
 %patch37 -p1
 
 # CVE-2018-16509 (bug #1621158):
@@ -463,14 +471,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
-* Mon Sep 17 2018 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-29.el7_5.2
-- Fix MediaPosition, ManualFeed and MediaType with pxl devices (bug #1629842)
-
-* Mon Sep 10 2018 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-29.el7_5.1
+* Mon Sep 10 2018 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-31
 - Added security fixes for:
-  - CVE-2018-16509 (bug #1621156)
-  - CVE-2018-15910 (bug #1621157)
-  - CVE-2018-16542 (bug #1621380)
+  - CVE-2018-16509 (bug #1621158)
+  - CVE-2018-15910 (bug #1621160)
+  - CVE-2018-16542 (bug #1621382)
+
+* Tue Apr 17 2018 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-30
+- Fix MediaPosition, ManualFeed and MediaType with pxl devices (bug #1551782)
 
 * Tue Jul 25 2017 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-29
 - Fix rare Segmentation fault when converting PDF to PNG (bug #1473337)
