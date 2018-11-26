@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 31%{?dist}
+Release: 31%{?dist}.1
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -50,6 +50,7 @@ Patch33: ghostscript-cope-with-negative-run-length.patch
 Patch34: ghostscript-raise-VMThreshold-limit.patch
 Patch35: ghostscript-fix-pxl-devices-printing.patch
 Patch36: ghostscript-more-than-11-elements-in-array.patch
+Patch41: ghostscript-remove-as-many-non-standard-operators-as-possible.patch
 
 # Security patches:
 # -----------------
@@ -64,6 +65,9 @@ Patch37: ghostscript-cve-2018-10194.patch
 Patch38: ghostscript-cve-2018-16509.patch
 Patch39: ghostscript-cve-2018-15910.patch
 Patch40: ghostscript-cve-2018-16542.patch
+Patch42: ghostscript-cve-2018-16511.patch
+Patch43: ghostscript-cve-2018-15908.patch
+Patch44: ghostscript-cve-2018-15909.patch
 
 # Upstream is not versioning the SONAME correctly, thus the rpmbuild is unable
 # to recognize we need a newer version of lcms2. This 'hackish' workaround
@@ -272,6 +276,19 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 # CVE-2018-16542 (bug #1621382):
 %patch40 -p1
 
+# Remove as many non-standard operators as possible to make the codebase
+# closer to upstream for later CVEs:
+%patch41 -p1
+
+# CVE-2018-16511 (bug #1621383):
+%patch42 -p1
+
+# CVE-2018-15908 (bug #1621159):
+%patch43 -p1
+
+# CVE-2018-15909 (bug #1621381):
+%patch44 -p1
+
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
 
@@ -471,6 +488,16 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Wed Nov 14 2018 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.1
+- Remove as many non-standard operators as possible to make the codebase
+  closer to upstream for later CVEs
+- Resolves: #1621383 - CVE-2018-16511 ghostscript: missing type check in type
+  checker (699659)
+- Resolves: #1621159 - CVE-2018-15908 ghostscript: .tempfile file permission
+  issues (699657)
+- Resolves: #1621381 - CVE-2018-15909 ghostscript: shading_param incomplete
+  type checking (699660)
+
 * Mon Sep 10 2018 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 9.07-31
 - Added security fixes for:
   - CVE-2018-16509 (bug #1621158)
