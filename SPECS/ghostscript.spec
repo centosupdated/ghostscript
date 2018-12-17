@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 31%{?dist}.3
+Release: 31%{?dist}.6
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -71,6 +71,15 @@ Patch43: ghostscript-cve-2018-16539.patch
 Patch44: ghostscript-cve-2018-15908.patch
 Patch45: ghostscript-cve-2018-15909.patch
 Patch46: ghostscript-cve-2018-16863.patch
+Patch48: ghostscript-cve-2018-15911.patch
+Patch49: ghostscript-cve-2018-16802.patch
+Patch50: ghostscript-cve-2018-19409.patch
+Patch51: ghostscript-cve-2018-16541.patch
+Patch52: ghostscript-cve-2018-17183.patch
+Patch53: ghostscript-cve-2018-18073.patch
+Patch54: ghostscript-cve-2018-17961.patch
+Patch55: ghostscript-cve-2018-18284.patch
+Patch56: ghostscript-cve-2018-19134.patch
 
 # Upstream is not versioning the SONAME correctly, thus the rpmbuild is unable
 # to recognize we need a newer version of lcms2. This 'hackish' workaround
@@ -301,6 +310,33 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 # ghostscript update breaks xdvi (gs: Error: /undefined in flushpage) (bug #1654290):
 %patch47 -p1
 
+# CVE-2018-15911 (bug #1651149):
+%patch48 -p1
+
+# CVE-2018-16802 (bug #1650060):
+%patch49 -p1
+
+# CVE-2018-19409 (bug #1652935):
+%patch50 -p1
+
+# CVE-2018-16541 (bug #1654621):
+%patch51 -p1
+
+# CVE-2018-17183 (bug #1650210):
+%patch52 -p1
+
+# CVE-2018-18073 (bug #1645516):
+%patch53 -p1
+
+# CVE-2018-17961 (bug #1648891):
+%patch54 -p1
+
+# CVE-2018-18284 (bug #1643115):
+%patch55 -p1
+
+# CVE-2018-19134 (bug #1655937):
+%patch56 -p1
+
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
 
@@ -500,6 +536,32 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Mon Dec 10 2018 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.6
+- Resolves: #1657822 - ghostscript: Regression: Warning: Dropping incorrect
+  smooth shading object (Error: /rangecheck in --run--) 
+
+* Wed Dec 05 2018 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.5
+- Resolves: #1654621 - CVE-2018-16541 ghostscript: incorrect free logic in
+  pagedevice replacement (699664)
+- Resolves: #1650210 - CVE-2018-17183 ghostscript: User-writable error
+  exception table
+- Resolves: #1645516 - CVE-2018-18073 ghostscript: saved execution stacks
+  can leak operator arrays
+- Resolves: #1648891 - CVE-2018-17961 ghostscript: saved execution stacks
+  can leak operator arrays (incomplete fix for CVE-2018-17183)
+- Resolves: #1643115 - CVE-2018-18284 ghostscript: 1Policy operator
+  allows a sandbox protection bypass
+- Resolves: #1655937 - CVE-2018-19134 ghostscript: Type confusion in
+  setpattern (700141)
+
+* Thu Nov 29 2018 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.4
+- Resolves: #1651149 - CVE-2018-15911 ghostscript: uninitialized memory
+  access in the aesdecode operator (699665)
+- Resolves: #1650060 - CVE-2018-16802 ghostscript: Incorrect "restoration of
+  privilege" checking when running out of stack during exception handling
+- Resolves: #1652935 - CVE-2018-19409 ghostscript: Improperly implemented
+  security check in zsetdevice function in psi/zdevice.c
+
 * Wed Nov 28 2018 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.3
 - Resolves: #1654290 ghostscript update breaks xdvi (gs: Error: /undefined in flushpage)
 
