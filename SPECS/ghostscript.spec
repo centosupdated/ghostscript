@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 31%{?dist}.6
+Release: 31%{?dist}.9
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -52,6 +52,7 @@ Patch35: ghostscript-fix-pxl-devices-printing.patch
 Patch36: ghostscript-more-than-11-elements-in-array.patch
 Patch41: ghostscript-remove-as-many-non-standard-operators-as-possible.patch
 Patch47: ghostscript-restore-flushpage.patch
+Patch57: ghostscript-pdf2ps-reports-error-when-reading-stdin.patch
 
 # Security patches:
 # -----------------
@@ -80,6 +81,11 @@ Patch53: ghostscript-cve-2018-18073.patch
 Patch54: ghostscript-cve-2018-17961.patch
 Patch55: ghostscript-cve-2018-18284.patch
 Patch56: ghostscript-cve-2018-19134.patch
+Patch58: ghostscript-cve-2018-16540.patch
+Patch59: ghostscript-cve-2018-19475.patch
+Patch60: ghostscript-cve-2018-19476.patch
+Patch61: ghostscript-cve-2018-19477.patch
+Patch62: ghostscript-cve-2019-6116.patch
 
 # Upstream is not versioning the SONAME correctly, thus the rpmbuild is unable
 # to recognize we need a newer version of lcms2. This 'hackish' workaround
@@ -337,6 +343,24 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 # CVE-2018-19134 (bug #1655937):
 %patch56 -p1
 
+# pdf2ps reports an error when reading from stdin (bug #1665919):
+%patch57 -p1
+
+# CVE-2018-16540 (bug #1657333):
+%patch58 -p1
+
+# CVE-2018-19475 (bug #1660569):
+%patch59 -p1
+
+# CVE-2018-19476 (bug #1660828):
+%patch60 -p1
+
+# CVE-2018-19477 (bug #1661278):
+%patch61 -p1
+
+# CVE-2019-6116 (bug 1667442):
+%patch62 -p1
+
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
 
@@ -536,6 +560,24 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Thu Jan 24 2019 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.9
+- Related: #1667442 - CVE-2019-6116 - added missing parts of patch
+
+* Fri Jan 18 2019 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.8
+- Resolves: #1667442 - CVE-2019-6116 ghostscript: subroutines within
+  pseudo-operators must themselves be pseudo-operators
+
+* Thu Dec 20 2018 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.7
+- Resolves: #1665919 pdf2ps reports an error when reading from stdin
+- Resolves: #1657333 - CVE-2018-16540 ghostscript: use-after-free in
+  copydevice handling (699661)
+- Resolves: #1660569 - CVE-2018-19475 ghostscript: access bypass in
+  psi/zdevice2.c (700153)
+- Resolves: #1660828 - CVE-2018-19476 ghostscript: access bypass in
+  psi/zicc.c
+- Resolves: #1661278 - CVE-2018-19477 ghostscript: access bypass in
+  psi/zfjbig2.c (700168)
+
 * Mon Dec 10 2018 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.6
 - Resolves: #1657822 - ghostscript: Regression: Warning: Dropping incorrect
   smooth shading object (Error: /rangecheck in --run--) 
