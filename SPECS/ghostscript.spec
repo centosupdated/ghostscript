@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 31%{?dist}.9
+Release: 31%{?dist}.10
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -53,6 +53,7 @@ Patch36: ghostscript-more-than-11-elements-in-array.patch
 Patch41: ghostscript-remove-as-many-non-standard-operators-as-possible.patch
 Patch47: ghostscript-restore-flushpage.patch
 Patch57: ghostscript-pdf2ps-reports-error-when-reading-stdin.patch
+Patch63: ghostscript-fix-DSC-comment-parsing.patch
 
 # Security patches:
 # -----------------
@@ -86,6 +87,8 @@ Patch59: ghostscript-cve-2018-19475.patch
 Patch60: ghostscript-cve-2018-19476.patch
 Patch61: ghostscript-cve-2018-19477.patch
 Patch62: ghostscript-cve-2019-6116.patch
+Patch64: ghostscript-cve-2019-3835.patch
+Patch65: ghostscript-cve-2019-3838.patch
 
 # Upstream is not versioning the SONAME correctly, thus the rpmbuild is unable
 # to recognize we need a newer version of lcms2. This 'hackish' workaround
@@ -361,6 +364,16 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 # CVE-2019-6116 (bug 1667442):
 %patch62 -p1
 
+# ghostscript: Regression: double comment chars '%%' in gs_init.ps
+# leading to missing metadata (bug #1673915):
+%patch63 -p1
+
+# CVE-2019-3835 (bug #1678171):
+%patch64 -p1
+
+# CVE-2019-3838 (bug #1680025):
+%patch65 -p1
+
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
 
@@ -560,6 +573,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Tue Jan 29 2019 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.10
+- Resolves: #1673915 - ghostscript: Regression: double comment chars
+  '%%' in gs_init.ps leading to missing metadata
+- Resolves: #1678171 - CVE-2019-3835 ghostscript: superexec operator
+  is available (700585)
+- Resolves: #1680025 - CVE-2019-3838 ghostscript: forceput in DefineResource
+  is still accessible (700576)
+
 * Thu Jan 24 2019 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.9
 - Related: #1667442 - CVE-2019-6116 - added missing parts of patch
 
