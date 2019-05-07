@@ -5,7 +5,7 @@ Summary: A PostScript interpreter and renderer
 Name: ghostscript
 Version: %{gs_ver}
 
-Release: 31%{?dist}.10
+Release: 31%{?dist}.11
 
 # Included CMap data is Redistributable, no modification permitted,
 # see http://bugzilla.redhat.com/487510
@@ -53,7 +53,8 @@ Patch36: ghostscript-more-than-11-elements-in-array.patch
 Patch41: ghostscript-remove-as-many-non-standard-operators-as-possible.patch
 Patch47: ghostscript-restore-flushpage.patch
 Patch57: ghostscript-pdf2ps-reports-error-when-reading-stdin.patch
-Patch63: ghostscript-fix-DSC-comment-parsing.patch
+Patch66: ghostscript-fix-DSC-comment-parsing.patch
+Patch69: ghostscript-pdf2dsc-regression.patch
 
 # Security patches:
 # -----------------
@@ -86,9 +87,12 @@ Patch58: ghostscript-cve-2018-16540.patch
 Patch59: ghostscript-cve-2018-19475.patch
 Patch60: ghostscript-cve-2018-19476.patch
 Patch61: ghostscript-cve-2018-19477.patch
-Patch62: ghostscript-cve-2019-6116.patch
-Patch64: ghostscript-cve-2019-3835.patch
-Patch65: ghostscript-cve-2019-3838.patch
+Patch62: ghostscript-cve-2019-3839-part1.patch
+Patch63: ghostscript-cve-2019-6116.patch
+Patch64: ghostscript-cve-2019-6116-downstream.patch
+Patch65: ghostscript-cve-2019-3839-part2.patch
+Patch67: ghostscript-cve-2019-3835.patch
+Patch68: ghostscript-cve-2019-3838.patch
 
 # Upstream is not versioning the SONAME correctly, thus the rpmbuild is unable
 # to recognize we need a newer version of lcms2. This 'hackish' workaround
@@ -361,18 +365,31 @@ rm -rf expat freetype icclib jasper jpeg lcms lcms2 libpng openjpeg zlib cups/li
 # CVE-2018-19477 (bug #1661278):
 %patch61 -p1
 
-# CVE-2019-6116 (bug 1667442):
+# CVE-2019-3839 part1 (bug #1673398):
 %patch62 -p1
+
+# CVE-2019-6116 (bug #1667442):
+%patch63 -p1
+
+# CVE-2019-6116 downstream changes (bug #1667442):
+%patch64 -p1
+
+# CVE-2019-3839 part2 (bug #1673398):
+%patch65 -p1
 
 # ghostscript: Regression: double comment chars '%%' in gs_init.ps
 # leading to missing metadata (bug #1673915):
-%patch63 -p1
+%patch66 -p1
 
 # CVE-2019-3835 (bug #1678171):
-%patch64 -p1
+%patch67 -p1
 
 # CVE-2019-3838 (bug #1680025):
-%patch65 -p1
+%patch68 -p1
+
+# fix for pdf2dsc regression to allow fix for CVE-2019-3839
+# https://bugs.ghostscript.com/show_bug.cgi?id=700704
+%patch69 -p1
 
 # Remove pdfopt man pages which were mistakenly left in (bug #963882).
 rm man/{de/,}pdfopt.1
@@ -573,6 +590,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libgs.so
 
 %changelog
+* Thu Mar 21 2019 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.11
+- Resolves: #1673398 - CVE-2019-3839 ghostscript: missing attack vector
+  protections for CVE-2019-6116
+- fix for pdf2dsc regression added
+
 * Tue Jan 29 2019 Martin Osvald <mosvald@redhat.com> - 9.07-31.el7_6.10
 - Resolves: #1673915 - ghostscript: Regression: double comment chars
   '%%' in gs_init.ps leading to missing metadata

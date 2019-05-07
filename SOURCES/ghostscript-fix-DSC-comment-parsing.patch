@@ -20,8 +20,8 @@ https://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=f31702b38fba21153e26c3417
 ---
 
 diff -up ghostscript-9.07/Resource/Init/gs_init.ps.comment_fix ghostscript-9.07/Resource/Init/gs_init.ps
---- ghostscript-9.07/Resource/Init/gs_init.ps.comment_fix	2019-01-29 16:14:32.480751012 +0100
-+++ ghostscript-9.07/Resource/Init/gs_init.ps	2019-01-29 16:18:17.998840535 +0100
+--- ghostscript-9.07/Resource/Init/gs_init.ps.comment_fix	2019-02-28 11:02:59.540694185 +0100
++++ ghostscript-9.07/Resource/Init/gs_init.ps	2019-02-28 11:05:31.182710227 +0100
 @@ -20,6 +20,11 @@
  %	%% Replace <n> <file(s)>
  % indicate places where the next <n> lines should be replaced by
@@ -38,71 +38,71 @@ diff -up ghostscript-9.07/Resource/Init/gs_init.ps.comment_fix ghostscript-9.07/
  
  /UndefinePostScriptOperators {
  
--%% This list is of Display PostScript operators. We believe that Display PostScript
--%% was never fully implemented and the only known user, GNUStep, is no longer
--%% using it. So lets remove it.
-+% This list is of Display PostScript operators. We believe that Display PostScript
-+% was never fully implemented and the only known user, GNUStep, is no longer
-+% using it. So lets remove it.
- [
- /condition /currentcontext /detach /.fork /join /.localfork /lock /monitor /notify
- /wait /yield /.currentscreenphase /.setscreenphase /.image2 /eoviewclip /initviewclip
- /viewclip /viewclippath /defineusername
--%% NeXT DPS extensions
-+% NeXT DPS extensions
- /currentalpha /setalpha /.alphaimage /composite /compositerect /dissolve /sizeimagebox /.sizeimageparams
- ]
- {systemdict exch .forceundef} forall
+-  %% This list is of Display PostScript operators. We believe that Display PostScript
+-  %% was never fully implemented and the only known user, GNUStep, is no longer
+-  %% using it. So lets remove it.
++  % This list is of Display PostScript operators. We believe that Display PostScript
++  % was never fully implemented and the only known user, GNUStep, is no longer
++  % using it. So lets remove it.
+   [
+   /condition /currentcontext /detach /.fork /join /.localfork /lock /monitor /notify
+   /wait /yield /.currentscreenphase /.setscreenphase /.image2 /eoviewclip /initviewclip
+   /viewclip /viewclippath /defineusername
+-  %% NeXT DPS extensions
++  % NeXT DPS extensions
+   /currentalpha /setalpha /.alphaimage /composite /compositerect /dissolve /sizeimagebox /.sizeimageparams
+   ]
+   {systemdict exch .forceundef} forall
  
--%% This list is of operators which no longer appear to be used, and which we do not believe
--%% to have any real use. For now we will undefine the operstors so they cannot easily be used
--%% but can be easily restored (just delete the name from the list in the array). In future
--%% we may remove the operator and the code implementation entirely.
-+% This list is of operators which no longer appear to be used, and which we do not believe
-+% to have any real use. For now we will undefine the operstors so they cannot easily be used
-+% but can be easily restored (just delete the name from the list in the array). In future
-+% we may remove the operator and the code implementation entirely.
- [
- /.bitadd /.charboxpath /.cond /.runandhide /.popdevicefilter
- /.execfile /.filenamesplit /.file_name_parent
+-  %% This list is of operators which no longer appear to be used, and which we do not believe
+-  %% to have any real use. For now we will undefine the operstors so they cannot easily be used
+-  %% but can be easily restored (just delete the name from the list in the array). In future
+-  %% we may remove the operator and the code implementation entirely.
++  % This list is of operators which no longer appear to be used, and which we do not believe
++  % to have any real use. For now we will undefine the operstors so they cannot easily be used
++  % but can be easily restored (just delete the name from the list in the array). In future
++  % we may remove the operator and the code implementation entirely.
+   [
+   /.bitadd /.charboxpath /.cond /.runandhide /.popdevicefilter
+   /.execfile /.filenamesplit /.file_name_parent
 @@ -2156,15 +2161,15 @@ SAFER { .setsafe } if
- /.currentlimitclamp /.dotorientation /.setaccuratecurves /.setcurvejoin /.setdashadapt /.setdotorientation
- /.setlimitclamp /.currentscreenlevels /.dashpath /.pathbbox /.identeq /.identne /.tokenexec /.forgetsave /.pantonecallback
+   /.currentlimitclamp /.dotorientation /.setaccuratecurves /.setcurvejoin /.setdashadapt /.setdotorientation
+   /.setlimitclamp /.currentscreenlevels /.dashpath /.pathbbox /.identeq /.identne /.tokenexec /.forgetsave /.pantonecallback
  
--%% Used by our own test suite files
--%%/.setdotlength % Bug687720.ps
-+% Used by our own test suite files
-+%/.setdotlength % Bug687720.ps
- ]
- {systemdict exch .forceundef} forall
+-  %% Used by our own test suite files
+-  %%/.setdotlength % Bug687720.ps
++  % Used by our own test suite files
++  %/.setdotlength % Bug687720.ps
+   ]
+   {systemdict exch .forceundef} forall
  
--%% This list of operators are used internally by various parts of the Ghostscript startup code.
--%% Since each operator is a potential security vulnerability, and any operator listed here
--%% is not required once the initislisation is complete and functions are bound, we undefine
--%% the ones that aren't needed at runtime.
-+% This list of operators are used internally by various parts of the Ghostscript startup code.
-+% Since each operator is a potential security vulnerability, and any operator listed here
-+% is not required once the initislisation is complete and functions are bound, we undefine
-+% the ones that aren't needed at runtime.
- [
- /.callinstall /.callbeginpage /.callendpage
- /.currentstackprotect /.setstackprotect /.errorexec /.finderrorobject /.installsystemnames /.bosobject /.fontbbox
-@@ -2219,10 +2224,10 @@ SAFER { .setsafe } if
- } bind def
+-  %% This list of operators are used internally by various parts of the Ghostscript startup code.
+-  %% Since each operator is a potential security vulnerability, and any operator listed here
+-  %% is not required once the initislisation is complete and functions are bound, we undefine
+-  %% the ones that aren't needed at runtime.
++  % This list of operators are used internally by various parts of the Ghostscript startup code.
++  % Since each operator is a potential security vulnerability, and any operator listed here
++  % is not required once the initislisation is complete and functions are bound, we undefine
++  % the ones that aren't needed at runtime.
+   [
+   /.callinstall /.callbeginpage /.callendpage
+   /.currentstackprotect /.setstackprotect /.errorexec /.finderrorobject /.installsystemnames /.bosobject /.fontbbox
+@@ -2236,10 +2241,10 @@ SAFER { .setsafe } if
+ } .bind executeonly def % must be bound and hidden for .forceundef
  
  /UndefinePDFOperators {
--%% This list of operators are used internally by various parts of the Ghostscript PDF interpreter.
--%% Since each operator is a potential security vulnerability, and any operator listed here
--%% is not required once the initislisation is complete and functions are bound, we undefine
--%% the ones that aren't needed at runtime.
-+% This list of operators are used internally by various parts of the Ghostscript PDF interpreter.
-+% Since each operator is a potential security vulnerability, and any operator listed here
-+% is not required once the initislisation is complete and functions are bound, we undefine
-+% the ones that aren't needed at runtime.
- [
- /.pdfawidthshow /.pdfwidthshow
- /.setfillcolor /.setfillcolorspace /.setstrokecolor /.setstrokecolorspace /.currentrenderingintent /.setrenderingintent
-@@ -2363,8 +2368,8 @@ currentdict /.shadingtypes .undef
+-  %% This list of operators are used internally by various parts of the Ghostscript PDF interpreter.
+-  %% Since each operator is a potential security vulnerability, and any operator listed here
+-  %% is not required once the initislisation is complete and functions are bound, we undefine
+-  %% the ones that aren't needed at runtime.
++  % This list of operators are used internally by various parts of the Ghostscript PDF interpreter.
++  % Since each operator is a potential security vulnerability, and any operator listed here
++  % is not required once the initislisation is complete and functions are bound, we undefine
++  % the ones that aren't needed at runtime.
+   [
+   /.pdfawidthshow /.pdfwidthshow
+   /.setfillcolor /.setfillcolorspace /.setstrokecolor /.setstrokecolorspace /.currentrenderingintent /.setrenderingintent
+@@ -2380,8 +2385,8 @@ currentdict /.shadingtypes .undef
  currentdict /.wheredict .undef
  currentdict /.renderingintentdict .undef
  
@@ -113,8 +113,8 @@ diff -up ghostscript-9.07/Resource/Init/gs_init.ps.comment_fix ghostscript-9.07/
  DELAYBIND not {
    SAFER {
      //systemdict /SAFERUndefinePostScriptOperators get exec
-@@ -2391,7 +2396,7 @@ currentdict /superexec .knownget {
-   currentdict /superexec .undef
+@@ -2408,7 +2413,7 @@ systemdict /superexec .knownget {
+   systemdict /superexec .undef
  } if
  
 -%% Can't remove this one until the last minute :-)
