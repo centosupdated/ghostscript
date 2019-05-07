@@ -37,7 +37,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.25
-Release:          2%{?dist}
+Release:          2%{?dist}.1
 
 License:          AGPLv3+
 
@@ -96,6 +96,12 @@ Patch005: ghostscript-cve-2018-19475.patch
 Patch006: ghostscript-cve-2018-19476.patch
 Patch007: ghostscript-cve-2018-19477.patch
 Patch008: ghostscript-cve-2019-6116.patch
+Patch009: ghostscript-cve-2019-6116-downstream.patch
+Patch010: ghostscript-cve-2019-3839.patch
+Patch011: ghostscript-cve-2019-3835.patch
+Patch012: ghostscript-cve-2019-3838.patch
+Patch013: ghostscript-fix-DSC-comment-parsing.patch
+Patch014: ghostscript-pdf2dsc-regression.patch
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -435,6 +441,17 @@ done
 # =============================================================================
 
 %changelog
+* Thu Mar 28 2019 Martin Osvald <mosvald@redhat.com> - 9.25-2.1
+- Resolves: #1692798 - CVE-2019-3839 ghostscript: missing attack vector
+  protections for CVE-2019-6116
+- Resolves: #1678170 - CVE-2019-3835 ghostscript: superexec operator
+  is available (700585)
+- Resolves: #1691414 - CVE-2019-3838 ghostscript: forceput in DefineResource
+  is still accessible (700576)
+- fix included for ghostscript: Regression: double comment chars
+  '%%' in gs_init.ps leading to missing metadata
+- fix for pdf2dsc regression added to allow fix for CVE-2019-3839
+
 * Wed Jan 23 2019 Martin Osvald <mosvald@redhat.com> - 9.25-2
 - Resolves: #1652937 - CVE-2018-19409 ghostscript: Improperly implemented
   security check in zsetdevice function in psi/zdevice.c
