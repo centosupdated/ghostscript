@@ -37,7 +37,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.25
-Release:          2%{?dist}.1
+Release:          2%{?dist}.2
 
 License:          AGPLv3+
 
@@ -102,6 +102,7 @@ Patch011: ghostscript-cve-2019-3835.patch
 Patch012: ghostscript-cve-2019-3838.patch
 Patch013: ghostscript-fix-DSC-comment-parsing.patch
 Patch014: ghostscript-pdf2dsc-regression.patch
+Patch015: ghostscript-cve-2019-10216.patch
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -441,6 +442,9 @@ done
 # =============================================================================
 
 %changelog
+* Mon Aug 05 2019 Martin Osvald <mosvald@redhat.com> - 9.25-2.2
+- Resolves: #1737336 - CVE-2019-10216 ghostscript: -dSAFER escape via .buildfont1 (701394)
+
 * Thu Mar 28 2019 Martin Osvald <mosvald@redhat.com> - 9.25-2.1
 - Resolves: #1692798 - CVE-2019-3839 ghostscript: missing attack vector
   protections for CVE-2019-6116
