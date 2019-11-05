@@ -37,7 +37,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.25
-Release:          2%{?dist}.3
+Release:          5%{?dist}
 
 License:          AGPLv3+
 
@@ -444,16 +444,16 @@ done
 # =============================================================================
 
 %changelog
-* Thu Aug 22 2019 Martin Osvald <mosvald@redhat.com> - 9.25-2.3
-- Resolves: #1744010 - CVE-2019-14811 ghostscript: Safer Mode Bypass by .forceput Exposure in .pdf_hook_DSC_Creator (701445)
-- Resolves: #1744014 - CVE-2019-14812 ghostscript: Safer Mode Bypass by .forceput Exposure in setuserparams (701444)
-- Resolves: #1744005 - CVE-2019-14813 ghostscript: Safer Mode Bypass by .forceput Exposure in setsystemparams (701443)
-- Resolves: #1744230 - CVE-2019-14817 ghostscript: Safer Mode Bypass by .forceput Exposure in .pdfexectoken and other procedures (701450)
+* Thu Aug 22 2019 Martin Osvald <mosvald@redhat.com> - 9.25-5
+- Resolves: #1744011 - CVE-2019-14811 ghostscript: Safer Mode Bypass by .forceput Exposure in .pdf_hook_DSC_Creator (701445)
+- Resolves: #1744015 - CVE-2019-14812 ghostscript: Safer Mode Bypass by .forceput Exposure in setuserparams (701444)
+- Resolves: #1744006 - CVE-2019-14813 ghostscript: Safer Mode Bypass by .forceput Exposure in setsystemparams (701443)
+- Resolves: #1744231 - CVE-2019-14817 ghostscript: Safer Mode Bypass by .forceput Exposure in .pdfexectoken and other procedures (701450)
 
-* Mon Aug 05 2019 Martin Osvald <mosvald@redhat.com> - 9.25-2.2
-- Resolves: #1737336 - CVE-2019-10216 ghostscript: -dSAFER escape via .buildfont1 (701394)
+* Mon Aug 05 2019 Martin Osvald <mosvald@redhat.com> - 9.25-4
+- Resolves: #1737337 - CVE-2019-10216 ghostscript: -dSAFER escape via .buildfont1 (701394)
 
-* Thu Mar 28 2019 Martin Osvald <mosvald@redhat.com> - 9.25-2.1
+* Thu Mar 28 2019 Martin Osvald <mosvald@redhat.com> - 9.25-3
 - Resolves: #1692798 - CVE-2019-3839 ghostscript: missing attack vector
   protections for CVE-2019-6116
 - Resolves: #1678170 - CVE-2019-3835 ghostscript: superexec operator
