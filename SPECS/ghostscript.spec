@@ -37,7 +37,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.25
-Release:          5%{?dist}
+Release:          5%{?dist}.1
 
 License:          AGPLv3+
 
@@ -105,6 +105,7 @@ Patch014: ghostscript-pdf2dsc-regression.patch
 Patch015: ghostscript-cve-2019-10216.patch
 Patch016: ghostscript-cve-2019-14811-14812-14813.patch
 Patch017: ghostscript-cve-2019-14817.patch
+Patch018: ghostscript-cve-2019-14869.patch
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -444,6 +445,9 @@ done
 # =============================================================================
 
 %changelog
+* Fri Nov 08 2019 Zdenek Dohnal <zdohnal@redhat.com> - 9.25-5.1
+- 1769342 - CVE-2019-14869 ghostscript: -dSAFER escape in .charkeys
+
 * Thu Aug 22 2019 Martin Osvald <mosvald@redhat.com> - 9.25-5
 - Resolves: #1744011 - CVE-2019-14811 ghostscript: Safer Mode Bypass by .forceput Exposure in .pdf_hook_DSC_Creator (701445)
 - Resolves: #1744015 - CVE-2019-14812 ghostscript: Safer Mode Bypass by .forceput Exposure in setuserparams (701444)
