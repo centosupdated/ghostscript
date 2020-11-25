@@ -36,8 +36,8 @@
 
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
-Version:          9.25
-Release:          7%{?dist}
+Version:          9.27
+Release:          1%{?dist}
 
 License:          AGPLv3+
 
@@ -87,25 +87,20 @@ BuildRequires:    libXt-devel
 # Upstream patches -- official upstream patches released by upstream since the
 # ----------------    last rebase that are necessary for any reason:
 #Patch000: example000.patch
-Patch000: ghostscript-cve-2018-19409.patch
-Patch001: ghostscript-cve-2018-18073.patch
-Patch002: ghostscript-cve-2018-17961.patch
-Patch003: ghostscript-cve-2018-18284.patch
-Patch004: ghostscript-cve-2018-19134.patch
-Patch005: ghostscript-cve-2018-19475.patch
-Patch006: ghostscript-cve-2018-19476.patch
-Patch007: ghostscript-cve-2018-19477.patch
-Patch008: ghostscript-cve-2019-6116.patch
-Patch009: ghostscript-cve-2019-6116-downstream.patch
-Patch010: ghostscript-cve-2019-3839.patch
-Patch011: ghostscript-cve-2019-3835.patch
-Patch012: ghostscript-cve-2019-3838.patch
-Patch013: ghostscript-fix-DSC-comment-parsing.patch
-Patch014: ghostscript-pdf2dsc-regression.patch
-Patch015: ghostscript-cve-2019-10216.patch
-Patch016: ghostscript-cve-2019-14811-14812-14813.patch
-Patch017: ghostscript-cve-2019-14817.patch
-Patch018: ghostscript-cve-2019-14869.patch
+Patch001: ghostscript-cve-2019-10216.patch
+Patch002: ghostscript-cve-2019-14811-14812-14813.patch
+Patch003: ghostscript-cve-2019-14817.patch
+# fixed in 9.51
+Patch004: ghostscript-cve-2020-16290.patch
+Patch005: ghostscript-cve-2020-16291.patch
+Patch006: ghostscript-cve-2020-16293.patch
+Patch007: ghostscript-cve-2020-16295.patch
+Patch008: ghostscript-cve-2020-16299.patch
+Patch009: ghostscript-cve-2020-16302.patch
+Patch010: ghostscript-cve-2020-16304.patch
+Patch011: ghostscript-cve-2020-16306.patch
+Patch012: ghostscript-cve-2020-16307.patch
+Patch013: ghostscript-cve-2020-16310.patch
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -308,7 +303,7 @@ rm -f %{buildroot}%{_datadir}/%{name}/doc
 
 # Move html documentation into html/ subdir:
 install -m 0755 -d %{buildroot}%{_docdir}/%{name}/html
-mv -f %{buildroot}%{_docdir}/%{name}/{*.htm*,*.el,html}
+mv -f %{buildroot}%{_docdir}/%{name}/{*.htm*,html}
 
 # ---------------
 
@@ -445,6 +440,10 @@ done
 # =============================================================================
 
 %changelog
+* Tue Sep 01 2020 Anna Khaitovich <akhaitov@redhat.com> - 9.27-1
+- Rebase to 9.27
+- Resolves: rhbz#1874523
+
 * Tue Apr 07 2020 Zdenek Dohnal <zdohnal@redhat.com> - 9.25-7
 - 1813228 - ghostscript fontconfig support broken when gs used with -dSAFER/-dPARANOIDSAFER
 
