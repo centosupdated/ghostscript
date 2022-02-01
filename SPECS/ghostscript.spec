@@ -42,7 +42,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.54.0
-Release:          2%{?dist}
+Release:          4%{?dist}
 
 License:          AGPLv3+
 
@@ -100,10 +100,11 @@ BuildRequires:    make
 # Upstream patches -- official upstream patches released by upstream since the
 # ----------------    last rebase that are necessary for any reason:
 #Patch000: example000.patch
+Patch001: ghostscript-9.54.0-gdevtxtw-null-also-pointers.patch
+Patch002: ghostscript-9.54.0-include-pipe-handle-in-validation.patch
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
-
 # Downstream patches for RHEL -- patches that we keep only in RHEL for various
 # ---------------------------    reasons, but are not enabled in Fedora:
 %if %{defined rhel} || %{defined centos}
@@ -434,6 +435,12 @@ done
 # =============================================================================
 
 %changelog
+* Thu Sep 16 2021 Richard Lescak <rlescak@redhat.com> - 9.54.0-4
+- Added fix for CVE-2021-3781 (#2002625)
+
+* Thu Sep 16 2021 Richard Lescak <rlescak@redhat.com> - 9.54.0-3
+- Added fix for segfault bug (#1989084)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 9.54.0-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
