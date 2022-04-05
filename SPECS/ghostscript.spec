@@ -42,7 +42,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.54.0
-Release:          4%{?dist}
+Release:          7%{?dist}
 
 License:          AGPLv3+
 
@@ -102,6 +102,10 @@ BuildRequires:    make
 #Patch000: example000.patch
 Patch001: ghostscript-9.54.0-gdevtxtw-null-also-pointers.patch
 Patch002: ghostscript-9.54.0-include-pipe-handle-in-validation.patch
+#2032789 - coverity warnings fixes
+Patch003: ghostscript-9.54.0-covscan-fixes.patch
+#2049767 -  CVE-2021-45949 heap-based buffer overflow in sampled_data_finish
+Patch004: ghostscript-9.54.0-Fix-op-stack-management-in-sampled_data_c.patch
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -435,6 +439,15 @@ done
 # =============================================================================
 
 %changelog
+* Thu Feb 24 2022 Richard Lescak <rlescak@redhat.com> - 9.54.0-7
+- Fix patch for covscan issues (#2032789)
+
+* Tue Feb 22 2022 Richard Lescak <rlescak@redhat.com> - 9.54.0-6
+- Added fix for vulnerability CVE-2021-45949 (#2049767)
+
+* Mon Feb 21 2022 Richard Lescak <rlescak@redhat.com> - 9.54.0-5
+- Added coverity fixes (#2032789)
+
 * Thu Sep 16 2021 Richard Lescak <rlescak@redhat.com> - 9.54.0-4
 - Added fix for CVE-2021-3781 (#2002625)
 
