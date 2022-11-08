@@ -37,7 +37,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.27
-Release:          1%{?dist}
+Release:          4%{?dist}
 
 License:          AGPLv3+
 
@@ -45,6 +45,7 @@ URL:              https://ghostscript.com/
 Source:           https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs%{version_short}/ghostscript-%{version}.tar.xz
 
 Requires:         libgs%{?_isa} = %{version}-%{release}
+Requires:         jbig2dec-libs >= 0.16
 
 # Auxiliary build requirements:
 BuildRequires:    automake
@@ -101,6 +102,10 @@ Patch010: ghostscript-cve-2020-16304.patch
 Patch011: ghostscript-cve-2020-16306.patch
 Patch012: ghostscript-cve-2020-16307.patch
 Patch013: ghostscript-cve-2020-16310.patch
+Patch014: ghostscript-cve-2020-16301.patch
+# 2097448 - printed text drifts to the right
+Patch015: ghostscript-9.27-fix-use-of-HWMargins.patch
+
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -171,7 +176,7 @@ against Ghostscript's library, which provides Ghostscript's core functionality.
 %package tools-dvipdf
 Summary:          Ghostscript's 'dvipdf' utility
 Requires:         %{name}%{?_isa} = %{version}-%{release}
-Requires:         %{_bindir}/dvips
+Requires:         /usr/bin/dvips
 
 %description tools-dvipdf
 This package provides the utility 'dvipdf' for converting of TeX DVI files into
@@ -440,6 +445,20 @@ done
 # =============================================================================
 
 %changelog
+* Mon Jul 25 2022 Richard Lescak <rlescak@redhat.com> - 9.27-4
+- changed requirement to jbig2dec-libs
+- Resolves: rhbz#2097515, rhbz#2097448
+
+* Wed Jul 20 2022 Richard Lescak <rlescak@redhat.com> - 9.27-3
+- fixed drifting text to the right when printing
+- added Requirement for jbig2dec
+- added patch for CVE-2020-16301
+- Resolves: rhbz#2097515, rhbz#2097448
+
+* Fri Jan 22 2021 Anna Khaitovich <akhaitov@redhat.com> - 9.27-2
+- tools-dvipdf: require /usr/bin/dvips not %{_bindir}/dvips
+- Resolves: rhbz#1918937
+
 * Tue Sep 01 2020 Anna Khaitovich <akhaitov@redhat.com> - 9.27-1
 - Rebase to 9.27
 - Resolves: rhbz#1874523
