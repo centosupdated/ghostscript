@@ -37,7 +37,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.27
-Release:          4%{?dist}
+Release:          5%{?dist}
 
 License:          AGPLv3+
 
@@ -105,6 +105,7 @@ Patch013: ghostscript-cve-2020-16310.patch
 Patch014: ghostscript-cve-2020-16301.patch
 # 2097448 - printed text drifts to the right
 Patch015: ghostscript-9.27-fix-use-of-HWMargins.patch
+Patch016: ghostscript-9.27-Deal-with-different-VM-modes-during-CIDFont-loading.patch
 
 
 # Downstream patches -- these should be always included when doing rebase:
@@ -445,6 +446,10 @@ done
 # =============================================================================
 
 %changelog
+* Tue Nov 15 2022 Richard Lescak <rlescak@redhat.com> - 9.27-5
+- fix loading of CIDFonts
+- Resolves: rhbz#2118538
+
 * Mon Jul 25 2022 Richard Lescak <rlescak@redhat.com> - 9.27-4
 - changed requirement to jbig2dec-libs
 - Resolves: rhbz#2097515, rhbz#2097448
