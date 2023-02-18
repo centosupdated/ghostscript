@@ -37,7 +37,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.27
-Release:          5%{?dist}
+Release:          6%{?dist}
 
 License:          AGPLv3+
 
@@ -106,6 +106,7 @@ Patch014: ghostscript-cve-2020-16301.patch
 # 2097448 - printed text drifts to the right
 Patch015: ghostscript-9.27-fix-use-of-HWMargins.patch
 Patch016: ghostscript-9.27-Deal-with-different-VM-modes-during-CIDFont-loading.patch
+Patch017: ghostscript-9.27-ESC-Page-driver-does-not-set-page-size-correctly.patch
 
 
 # Downstream patches -- these should be always included when doing rebase:
@@ -446,6 +447,10 @@ done
 # =============================================================================
 
 %changelog
+* Thu Feb 02 2023 Richard Lescak <rlescak@redhat.com> - 9.27-6
+- set the page size for A4 correctly in ESC/Page driver
+- Resolves: rhbz#2164603
+
 * Tue Nov 15 2022 Richard Lescak <rlescak@redhat.com> - 9.27-5
 - fix loading of CIDFonts
 - Resolves: rhbz#2118538
