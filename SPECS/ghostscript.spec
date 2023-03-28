@@ -42,7 +42,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          9.54.0
-Release:          7%{?dist}
+Release:          9%{?dist}
 
 License:          AGPLv3+
 
@@ -106,6 +106,8 @@ Patch002: ghostscript-9.54.0-include-pipe-handle-in-validation.patch
 Patch003: ghostscript-9.54.0-covscan-fixes.patch
 #2049767 -  CVE-2021-45949 heap-based buffer overflow in sampled_data_finish
 Patch004: ghostscript-9.54.0-Fix-op-stack-management-in-sampled_data_c.patch
+Patch005: ghostscript-9.54.0-Deal-with-different-VM-modes-during-CIDFont-loading.patch
+Patch006: ghostscript-9.54.0-ESC-Page-driver-does-not-set-page-size-correctly.patch
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -439,6 +441,13 @@ done
 # =============================================================================
 
 %changelog
+* Thu Feb 02 2023 Richard Lescak <rlescak@redhat.com> - 9.54.0-9
+- set the page size for A4 correctly in ESC/Page driver
+- Resolves: rhbz#2164613
+
+* Fri Dec 09 2022 Richard Lescak <rlescak@redhat.com> - 9.54.0-8
+- fix loading of CIDFonts (#2138795)
+
 * Thu Feb 24 2022 Richard Lescak <rlescak@redhat.com> - 9.54.0-7
 - Fix patch for covscan issues (#2032789)
 
